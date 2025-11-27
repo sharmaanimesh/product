@@ -1,0 +1,62 @@
+<mvc:View
+    controllerName="project2.controller.Main"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+>
+<Shell >
+    <Page title="{i18n>Customer}">
+        <content>
+            <FlexBox alignItems="Start">
+                <VBox width="100%">
+                    <List mode="SingleSelect"
+                        growing="true"
+                        growingScrollToLoad="true"
+                        id="oList" 
+                        items="{ 
+                            path: '/Products', 
+                            sorter: { 
+                                path: 'ID', 
+                                descending: true  
+                            } 
+                        }"
+                    >
+                        <headerToolbar>
+                            <Toolbar>
+                                <Title text="{i18n>Customer Search}" />
+                                <ToolbarSpacer />
+                                <SearchField
+                                    change="oFilterLive"
+                                    placeholder="Search by Product Id"
+                                    width="50%"
+                                />
+                                <Button
+                                    text="Add Data"
+                                    press="oAddData"
+                                />
+                                <Button
+                                    text="Delete"
+                                    press="onDelete "
+                                />
+                            </Toolbar>
+                        </headerToolbar>
+                        <items>
+                            <ObjectListItem number="{path:'Price'}"
+                                type="Active"
+                                press="oObject"
+                                title="{ID}" numberState="{path:'Price', formatter: '.format.oPrice'}"
+                            >
+                                <ObjectAttribute
+                                    text="{
+						path: 'ReleaseDate',
+						formatter: '.format.oDate'
+					}"
+                                />
+                            </ObjectListItem>
+                        </items>
+                    </List>
+                </VBox>
+            </FlexBox>
+        </content>
+    </Page>
+    </Shell>
+</mvc:View>

@@ -1,0 +1,47 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:f="sap.ui.layout.form"
+>
+    <Dialog
+        id="helloDialog"
+        title="Add Products"
+    >
+        <f:SimpleForm
+                        id="oFormAddData"
+                        editable="true"
+                        layout=""
+                        labelSpanXL="3"
+                        labelSpanL="3"
+                        labelSpanM="3"
+                        labelSpanS="6"
+                        emptySpanXL="4"
+                        emptySpanL="0"
+                        emptySpanM="4"
+                        emptySpanS="0"
+                        columnsXL="1"
+                        columnsL="2"
+                        columnsM="1"
+                        singleContainerFullSize="false"
+                    >
+                        <f:content> 
+                                                                            
+                            <Label text="Name" />
+                            <Input id="oName" value=""></Input>
+                            <Label text="Description" />
+                            <Input id="oDes" value=""></Input>
+                            <Label text="Price" />
+                            <Input id="oPrice" type="Number" value="" ></Input>
+                            <Label text="ReleaseDate" />
+                            <DatePicker id="oDate" ></DatePicker>
+                        </f:content>
+                    </f:SimpleForm>
+        <endButton>
+        <Button
+                text="Save"
+                press="oAdd"
+            />
+            
+        </endButton>
+    </Dialog>
+</core:FragmentDefinition>

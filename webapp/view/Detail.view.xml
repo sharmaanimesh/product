@@ -1,0 +1,53 @@
+<mvc:View
+    controllerName="project2.controller.Detail"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m" xmlns:f="sap.ui.layout.form"
+>
+    
+            <Page showNavButton="true" navButtonPress="oBack">
+                <content>
+                    <f:SimpleForm
+                        id="oForm"
+                        editable="true"
+                        layout=""
+                        title="Address"
+                        labelSpanXL="3"
+                        labelSpanL="3"
+                        labelSpanM="3"
+                        labelSpanS="6"
+                        emptySpanXL="4"
+                        emptySpanL="0"
+                        emptySpanM="4"
+                        emptySpanS="0"
+                        columnsXL="1"
+                        columnsL="2"
+                        columnsM="1"
+                        singleContainerFullSize="false"
+                    >
+                        <f:content>
+                            <Label text="{i18n>ID}" />
+                            <Text
+                                id="nameText"
+                                text="{oModel>/details/ID}"
+                            />
+                            <Label text="Name" />
+                            <Text text="{oModel>/details/Name}" />
+                            <Label text="Description" />
+                            <Text text="{oModel>/details/Description}" />
+                            <Label text="Price" />
+                            <Text
+                                id="countryText"
+                                text="{oModel>/details/Price}"
+                            />
+                            <Label text="Date" />
+                            <!-- <Text
+                                id="ReleaseDate"
+                                text="{oModel>/details/ReleaseDate}"
+                            /> -->
+                            <Text id="ReleaseDate" text="{path:'oModel>/details/ReleaseDate', formatter:'.format.oDate'}"/>
+                            <Button text="update" press="oupdate"></Button>
+                        </f:content>
+                    </f:SimpleForm>
+                </content>
+            </Page>
+</mvc:View>
